@@ -1,6 +1,6 @@
 Plugins add custom functionality to FigureForge and can be used to semi-automate tedious, common tasks, or otherwise implement functionality which is not yet available in the application. Plugins take the form of a Python class that provides a few attributes and a `run()` method. The requirements are intentionally minimal to permit the developer to get creative with their own implementations.
 
-# Making a custom plugin
+# Making a Custom Plugin
 Plugins must be saved in Python files (.py) in the `FigureForge\plugins\` directory. For instance, we will create a demo plugin in the `FigureForge\plugins\example.py` which contains the `ExamplePlugin` class. The module name (e.g., `example` in this case) is not important to FigureForge.
 
 ```python
