@@ -1,2 +1,5 @@
 ### Why can't I change the marker shapes of my scatter?
 When a scatter plot is generated (e.g., `plt.scatter(...)`), matplotlib returns a [`PathCollection`](https://matplotlib.org/stable/api/collections_api.html#matplotlib.collections.PathCollection) which unfortunately has no means to change the marker style ([trust me](https://stackoverflow.com/questions/15452405/updating-marker-style-in-scatter-plot-with-matplotlib), I know...). However, it is possible to effectively create a scatter by using the `plot(...)` method and turning off the line-style (e.g., setting it to `' '`). Alternatively, if you really want to use a scatter, set the markers as you desire when you first create the data, ahead of manipulating it in FigureForge.
+
+### Can FigureForge generate matplotlib code to reproduce the figure?
+At this time, FigureForge cannot generate code to reproduce modifications made in the interface. However, the figure can be saved to a Python pickle (.pkl) file, or exported as an image.
