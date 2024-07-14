@@ -27,6 +27,10 @@ with open("your_filename.pkl", "wb") as file:
 
 fig.__dict__.update(data.__dict__)
 ```
+Alternatively, running the `FigureForge` command in a terminal will open the GUI directly. This, in fact, is the intended use of FigureForge.
+```shell
+> FigureForge
+```
 
 Right now, the way I use FigureForge is by writing a script that produces the basic structure of my figure, including all the data ingestion, analysis, and basic plotting, then fine tuning the formatting in FigureForge and exporting it from there. That way, if I decide I want to adjust the position of a label or something, I don't have to re-run my script to reproduce the figure; I can just tweak the value and see it update live. I also use a range of [plugins](https://github.com/nogula/FigureForge/wiki/Plugins) (which are just Python scripts) to automate some of the repetitive formatting tasks.
 
