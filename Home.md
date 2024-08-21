@@ -9,13 +9,13 @@ At this point, a majority of the matplotlib API capabilities aren't yet in Figur
 ```python
 import pickle
 import matplotlib.pyplot as plt
-import FigureForge.main as FF
+import FigureForge as FF
 
 fig, ax = plt.subplots()
 ax.plot([1,2,3,4],[1,4,9,16])
 
 # Do edits with FigureForge...
-fig = FF.main(fig)
+fig = FF.run(fig)
 
 ```
 Alternatively, running the `FigureForge` command in a terminal will open the GUI directly. This, in fact, is the intended use of FigureForge.
