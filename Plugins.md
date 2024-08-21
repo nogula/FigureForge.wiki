@@ -230,6 +230,19 @@ class ExamplePlugin:
 ## Imports
 If your plugin requires a module or package that is not already installed in your environment (or possibly if FigureForge is installed from binary), than you may need to add the package to the plugin requirements file. This file is located in [FigureForge/plugins/plugin_requirements.txt](https://github.com/nogula/FigureForge/blob/main/FigureForge/plugins/plugin_requirements.txt) and behaves just like a typical `requirements.txt` file used by pip. When FigureForge loads, and anytime the "reload plugins" action is used, FigureForge will read this file and install the listed packages.
 
+## Importing other plugins
+A plugin can also import other plugins. For instance, you might want to create a macro that runs multiple plugins at once for efficiency. This can be done in a few ways, one of which is:
+```python
+from FigureForge.plugins.set_spine_bounds import SetSpineBounds
+from FigureForge.plugins.reduce_tick_limits import ReduceTickLimits
+
+class Example:
+    name = "Format Spines"
+    def run(self, obj):
+        SetSpineBounds().run(obj)
+        ReduceTickLimits().run(obj)
+```
+
 # Helper Classes
 FigureForge loads all classes from all modules in the `FigureForge\Plugins` directory. That means if you want to create a class but don't intend it to be a plugin then you must place that class in a module outside the plugins directory. For instance, we could place our SelectSpinesDialog class in a submodule, such as:
 ```
